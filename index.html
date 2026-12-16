@@ -700,6 +700,22 @@ document.addEventListener(
 );
 
 </script>
+  // Giữ trạng thái phát nhạc khi trang chuyển sang nền
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      // Không pause nhạc khi người dùng rời khỏi trang
+      if (music && music.paused && music.dataset.userPaused !== "true") {
+        music.play().catch(() => {});
+      }
+    }
+  });
 
+  // Không tự dừng nhạc khi cửa sổ mất tiêu điểm
+  window.addEventListener("blur", () => {
+    if (music && music.dataset.userPaused !== "true") {
+      music.play().catch(() => {});
+    }
+  });
+</script>
 </body>
 </html>
