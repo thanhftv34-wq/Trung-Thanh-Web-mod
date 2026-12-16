@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>website trung thanh</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #121829, #080a10);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* MƯA SAO BĂNG */
+#meteor-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.clock {
+    font-size: 14px;
+    color: #a0aec0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.music-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+.profile {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 4px solid #ef4444;
+    box-shadow: 0 0 20px #ef4444;
+    object-fit: cover;
+    margin-bottom: 12px;
+    transform: scale(1);
+    transition: transform 0.06s linear, box-shadow 0.06s linear;
+    will-change: transform, box-shadow;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.badge i {
+    color: #38bdf8;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ef4444;
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+
+.section-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.07);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    color: #93c5fd;
+    margin: 15px 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.social-row {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-social {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.btn-zalo {
+    background: rgba(0, 104, 255, 0.15);
+    border: 1px solid #0068ff;
+    box-shadow: 0 0 12px rgba(0, 104, 255, 0.35);
+}
+
+.zalo-icon {
+    background: #0068ff;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 5px;
+    border-radius: 6px;
+}
+
+.btn-tt {
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid #38bdf8;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+}
+
+.download-heading {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 25px 0 15px;
+    text-transform: uppercase;
+}
+
+.file-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    text-decoration: none;
+    color: #fff;
+    transition: 0.2s;
+}
+
+.file-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.file-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.file-title {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.file-sub {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.file-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.dl-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(59, 130, 246, 0.2);
+    color: #60a5fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="meteor-canvas" aria-hidden="true"></canvas>
+<div class="container">
+
+    <div class="top-bar">
+        <div class="clock">
+            <span id="time">00:00:00</span>
+            <i class="fas fa-moon" style="color:#60a5fa;"></i>
+        </div>
+
+        <button class="music-btn" id="music-btn" onclick="toggleMusic()">
+            <i class="fas fa-volume-mute" id="music-icon"></i>
+        </button>
+
+        <audio id="bg-music"
+        loop
+        preload="auto"
+        crossorigin="anonymous"
+        src="https://files.catbox.moe/sulpn9.mp3"></audio>
+    </div>
+
+    <div class="profile">
+        <img src="https://cdn.phototourl.com/anon/2026-12-16-ec94b503-b56a-4aeb-aa19-5b28698a30f3.jpg"
+        alt="Avatar" class="avatar">
+
+        <div>
+            <span class="badge">
+                Trunq Thành <i class="fas fa-check-circle"></i>
+            </span>
+        </div>
+
+        <div class="title">THANH MOD</div>
+    </div>
+
+    <div class="section-tag">
+        <i class="fas fa-rss"></i> LIÊN HỆ TẠI ĐÂY
+    </div>
+
+    <div class="social-row">
+        <a href="https://zalo.me/0325751941"
+        target="_blank" class="btn-social btn-zalo">
+            <span class="zalo-icon">Zalo</span> Zalo
+        </a>
+
+        <a href="https://www.tiktok.com/@thahn0303"
+        target="_blank" class="btn-social btn-tt">
+            <i class="fab fa-tiktok"></i> TikTok
+        </a>
+    </div>
+
+    <div class="download-heading">Tải file ở đây</div>
+
+    <a href="https://link-tai-file-1.com"
+    target="_blank" class="file-card">
+        <div class="file-info">
+            <img src="https://via.placeholder.com/60"
+            class="file-icon" alt="Icon">
+
+            <div>
+                <div class="file-title">Tên File Số 1</div>
+                <div class="file-sub">LINK TRUY CẬP</div>
+                <div class="file-pill">
+                    <i class="fab fa-apple"></i> iOS Miễn Phí
+                </div>
+            </div>
+        </div>
+
+        <div class="dl-btn">
+            <i class="fas fa-cloud-download-alt"></i>
+        </div>
+    </a>
+
+    <a href="https://link-tai-file-2.com"
+    target="_blank" class="file-card">
+        <div class="file-info">
+            <img src="https://via.placeholder.com/60"
+            class="file-icon" alt="Icon">
+
+            <div>
+                <div class="file-title">Tên File Số 2</div>
+                <div class="file-sub">LINK TRUY CẬP</div>
+                <div class="file-pill">
+                    <i class="fab fa-android"></i> APK Miễn Phí
+                </div>
+            </div>
+        </div>
+
+        <div class="dl-btn">
+            <i class="fas fa-cloud-download-alt"></i>
+        </div>
+    </a>
+
+</div>
+
+<script>
+
+
+
+   // MƯA SAO BĂNG
+(() => {
+    const canvas = document.getElementById('meteor-canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let meteors = [];
+    let lastSpawn = 0;
+
+    const reduceMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function createMeteor() {
+        const speed = 5 + Math.random() * 5;
+
+        meteors.push({
+            x: Math.random() * (width + 150),
+            y: -30 - Math.random() * height * 0.2,
+            vx: -speed * 0.85,
+            vy: speed,
+            length: 70 + Math.random() * 110,
+            life: 0,
+            maxLife: 75 + Math.random() * 35,
+            opacity: 0.55 + Math.random() * 0.4,
+            lineWidth: 1 + Math.random()
+        });
+    }
+
+    function animate(timestamp) {
+        ctx.clearRect(0, 0, width, height);
+
+        if (!reduceMotion &&
+            timestamp - lastSpawn > 450 + Math.random() * 650) {
+            createMeteor();
+            lastSpawn = timestamp;
+        }
+
+        meteors = meteors.filter(m =>
+            m.life < m.maxLife &&
+            m.x > -m.length - 30 &&
+            m.y < height + m.length
+        );
+
+        for (const m of meteors) {
+            const tailX = m.x + m.length * 0.85;
+            const tailY = m.y - m.length * 0.85;
+
+            const fade = Math.min(
+                1,
+                (m.maxLife - m.life) / 18,
+                m.life / 5
+            );
+
+            const gradient = ctx.createLinearGradient(
+                m.x, m.y, tailX, tailY
+            );
+
+            gradient.addColorStop(
+                0,
+                `rgba(255,255,255,${m.opacity * fade})`
+            );
+
+            gradient.addColorStop(
+                0.2,
+                `rgba(125,211,252,${0.6 * fade})`
+            );
+
+            gradient.addColorStop(1, 'rgba(125,211,252,0)');
+
+            ctx.beginPath();
+            ctx.moveTo(m.x, m.y);
+            ctx.lineTo(tailX, tailY);
+            ctx.strokeStyle = gradient;
+            ctx.lineWidth = m.lineWidth;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, 1.6, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255,255,255,${fade})`;
+            ctx.fill();
+
+            m.x += m.vx;
+            m.y += m.vy;
+            m.life++;
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    resizeCanvas();
+    requestAnimationFrame(animate);
+})();
+
+
+
+// ĐỒNG HỒ
+setInterval(() => {
+    document.getElementById('time').textContent =
+        new Date().toLocaleTimeString('vi-VN', {
+            hour12: false
+        });
+}, 1000);
+
+// BIẾN ÂM THANH
+const music = document.getElementById('bg-music');
+const icon = document.getElementById('music-icon');
+const avatar = document.querySelector('.avatar');
+
+let audioContext = null;
+let analyser = null;
+let audioSource = null;
+let animationId = null;
+let isPlaying = false;
+let smoothBass = 0;
+
+// KHỞI TẠO PHÂN TÍCH ÂM THANH
+function setupAudio() {
+    if (audioContext) return;
+
+    audioContext = new (window.AudioContext ||
+        window.webkitAudioContext)();
+
+    analyser = audioContext.createAnalyser();
+    analyser.fftSize = 1024;
+    analyser.smoothingTimeConstant = 0.65;
+
+    audioSource = audioContext.createMediaElementSource(music);
+
+    audioSource.connect(analyser);
+    analyser.connect(audioContext.destination);
+}
+
+// HIỆU ỨNG AVATAR THEO BASS
+function startBeat() {
+    if (!analyser || !isPlaying) return;
+
+    cancelAnimationFrame(animationId);
+
+    const data = new Uint8Array(analyser.frequencyBinCount);
+
+    function animate() {
+        if (!isPlaying || music.paused || music.ended) {
+            stopBeat();
+            return;
+        }
+
+        animationId = requestAnimationFrame(animate);
+
+        analyser.getByteFrequencyData(data);
+
+        // Phân tích dải tần thấp
+        let bass = 0;
+
+        for (let i = 1; i <= 12; i++) {
+            bass += data[i];
+        }
+
+        bass = bass / 12 / 255;
+
+        // Tăng độ nhạy và làm mượt
+        smoothBass += (bass - smoothBass) * 0.4;
+
+        const scale = 1 + smoothBass * 0.20;
+        const glow = 15 + smoothBass * 65;
+
+        avatar.style.transform = `scale(${scale})`;
+
+        avatar.style.boxShadow = `
+            0 0 ${glow}px #ff0000,
+            0 0 ${glow * 1.5}px rgba(239,68,68,0.9)
+        `;
+
+        avatar.style.borderColor =
+            `rgb(255, ${Math.floor(60 - smoothBass * 60)}, ${Math.floor(60 - smoothBass * 60)})`;
+    }
+
+    animate();
+}
+
+// DỪNG HIỆU ỨNG
+function stopBeat() {
+    cancelAnimationFrame(animationId);
+    animationId = null;
+    smoothBass = 0;
+
+    avatar.style.transform = 'scale(1)';
+    avatar.style.boxShadow = '0 0 20px #ef4444';
+    avatar.style.borderColor = '#ef4444';
+}
+
+// CẬP NHẬT NÚT NHẠC
+function updateIcon(playing) {
+    icon.className = playing
+        ? 'fas fa-volume-up'
+        : 'fas fa-volume-mute';
+}
+
+// BẬT / TẮT NHẠC
+async function toggleMusic() {
+    if (!music.paused) {
+        isPlaying = false;
+        music.pause();
+        stopBeat();
+        updateIcon(false);
+        return;
+    }
+
+    try {
+        setupAudio();
+
+        if (audioContext.state === 'suspended') {
+            await audioContext.resume();
+        }
+
+        await music.play();
+
+        isPlaying = true;
+        updateIcon(true);
+        startBeat();
+
+    } catch (error) {
+        isPlaying = false;
+        stopBeat();
+        updateIcon(false);
+        console.error('Lỗi phát nhạc:', error);
+    }
+}
+
+// ĐỒNG BỘ KHI NHẠC BỊ DỪNG
+music.addEventListener('pause', () => {
+    isPlaying = false;
+    stopBeat();
+    updateIcon(false);
+});
+
+// ĐỒNG BỘ KHI NHẠC ĐƯỢC PHÁT
+music.addEventListener('play', async () => {
+    try {
+        setupAudio();
+
+        if (audioContext.state === 'suspended') {
+            await audioContext.resume();
+        }
+
+        isPlaying = true;
+        updateIcon(true);
+        startBeat();
+
+    } catch (error) {
+        console.error('Lỗi phân tích âm thanh:', error);
+    }
+});
+
+// KHI NHẠC KẾT THÚC
+music.addEventListener('ended', () => {
+    isPlaying = false;
+    stopBeat();
+    updateIcon(false);
+});
+
+// THỬ TỰ PHÁT KHI VÀO WEBSITE
+window.addEventListener('load', async () => {
+    try {
+        setupAudio();
+
+        if (audioContext.state === 'suspended') {
+            await audioContext.resume();
+        }
+
+        await music.play();
+
+        isPlaying = true;
+        updateIcon(true);
+        startBeat();
+
+    } catch (error) {
+        isPlaying = false;
+        stopBeat();
+        updateIcon(false);
+
+        console.log('Autoplay bị chặn, chờ tương tác đầu tiên.');
+    }
+});
+
+
+// PHÁT NHẠC Ở LẦN CHẠM ĐẦU TIÊN NẾU AUTOPLAY BỊ CHẶN
+let firstInteractionHandled = false;
+
+async function playMusicOnFirstInteraction(event) {
+
+    // Không xử lý nếu khách bấm nút loa
+    if (event.target &&
+        event.target.closest &&
+        event.target.closest('#music-btn')) {
+        return;
+    }
+
+    if (firstInteractionHandled || !music.paused) return;
+
+    try {
+        setupAudio();
+
+        if (audioContext.state === 'suspended') {
+            await audioContext.resume();
+        }
+
+        await music.play();
+
+        firstInteractionHandled = true;
+        isPlaying = true;
+
+        updateIcon(true);
+        startBeat();
+
+        document.removeEventListener(
+            'pointerdown',
+            playMusicOnFirstInteraction
+        );
+
+        document.removeEventListener(
+            'keydown',
+            playMusicOnFirstInteraction
+        );
+
+        document.removeEventListener(
+            'touchstart',
+            playMusicOnFirstInteraction
+        );
+
+    } catch (error) {
+        console.log('Chưa phát được nhạc:', error);
+    }
+}
+
+document.addEventListener(
+    'pointerdown',
+    playMusicOnFirstInteraction
+);
+
+document.addEventListener(
+    'keydown',
+    playMusicOnFirstInteraction
+);
+
+document.addEventListener(
+    'touchstart',
+    playMusicOnFirstInteraction,
+    { passive: true }
+);
+
+</script>
+
+</body>
+</html>
