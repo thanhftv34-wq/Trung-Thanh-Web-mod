@@ -699,23 +699,72 @@ document.addEventListener(
     { passive: true }
 );
 
-</script>
-  // Giữ trạng thái phát nhạc khi trang chuyển sang nền
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") {
-      // Không pause nhạc khi người dùng rời khỏi trang
-      if (music && music.paused && music.dataset.userPaused !== "true") {
-        music.play().catch(() => {});
-      }
-    }
-  });
+// HỖ TRỢ PHÁT NHẠC NỀN
+if ('mediaSession' in navigator) {
+    try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+            title: 'THANH MOD',
+            artist: 'Website cá nhân',
+            album: 'Nhạc nền'
+        });
 
-  // Không tự dừng nhạc khi cửa sổ mất tiêu điểm
-  window.addEventListener("blur", () => {
-    if (music && music.dataset.userPaused !== "true") {
-      music.play().catch(() => {});
+        navigator.mediaSession.setActionHandler('play', async () => {
+            try {
+                setupAudio();
+
+                if (audioContext.state === 'suspended') {
+                    await audioContext.resume();
+                }
+
+                await music.play();
+                isPlaying = true;
+                updateIcon(true);
+                startBeat();
+            } catch (e) {
+                console.log(e);
+            }
+        });
+
+        navigator.mediaSession.setActionHandler('pause', () => {
+            music.pause();
+            isPlaying = false;
+            stopBeat();
+            updateIcon(false);
+        });
+    } catch (e) {
+        console.log(e);
     }
-  });
-</script>
+}
+
+// Khôi phục hiệu ứng khi quay lại website
+document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState === 'visible' && !music.paused) {
+        try {
+            if (audioContext?.state === 'suspended') {
+                await audioContext.resume();
+            }
+
+            isPlaying = true;
+            updateIcon(true);
+            startBeat();
+        } catch (e) {
+            console.log(e);
+        }
+    }
+});
+
+// Cập nhật trạng thái phát nhạc
+music.addEventListener('playing', () => {
+    if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = 'playing';
+    }
+});
+
+music.addEventListener('pause', () => {
+    if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = 'paused';
+    }
+});
+    </script>
 </body>
 </html>
