@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadIdentifier</key>
+	<string>private.locketgold.wyihRMKjx7b86GvvcvRhCiNv7wA3</string>
+	<key>PayloadUUID</key>
+	<string>C3189A30-9359-479B-8ED5-2AD1F4579112</string>
+	<key>PayloadDisplayName</key>
+	<string>Locket Gold •TrungThanhCutii</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadDescription</key>
+	<string>trungthanhcutii</string>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadType</key>
+			<string>com.apple.security.root</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadIdentifier</key>
+			<string>private.locketgold.wyihRMKjx7b86GvvcvRhCiNv7wA3.ca</string>
+			<key>PayloadUUID</key>
+			<string>E8D375D9-08A0-4981-86AD-564DB6234A79</string>
+			<key>PayloadDisplayName</key>
+			<string>Locket Private CA</string>
+			<key>PayloadContent</key>
+			<data>
+			
+                        MIIDLDCCAhSgAwIBAgIUeiHLjopPjkNSBA2oXv6FuhWYVhswDQYJ
+			KoZIhvcNAQELBQAwHDEaMBgGA1UEAwwRTG9ja2V0IFByaXZhdGUg
+			Q0EwHhcNMjYxMTEwMjE0ODA5WhcNMzYxMTA3MjE1MzA5WjAcMRow
+			GAYDVQQDDBFMb2NrZXQgUHJpdmF0ZSBDQTCCASIwDQYJKoZIhvcN
+			AQEBBQADggEPADCCAQoCggEBAOEpbiF2JPgNYuaxxUkrFG4Jzhby
+			1YPzfeytF8DmqS+QIgEw4z1kzPYkN8mFHceduAiMdqzTshtYixQ6
+			jOtu3fq8WPKEXaPhdE7mcMjCNDknilDmSRVvMrCQckXkm7/+9S9+
+			gHf3gwbvsCtTrLzi6aU3MBMFAXic3cm/0O/avUct5yefKYh1wytd
+			e39BKdFuAXGtNKcwJlVnyHBF1ok1DhL0AcYVlhFSf/L6bf2oz1Rr
+			NnLyeMKgygcvOvIuEahADuZx5FrxudfGECY2LWZmAnzaWnpgWICP
+			v0HawzQhDGjdvVhso/WM6KfsLJbg+qjfeQwDC1LwOzQAVbtXtr3B
+			yrMCAwEAAaNmMGQwEgYDVR0TAQH/BAgwBgEB/wIBADAdBgNVHQ4E
+			FgQUUovl+3F+J0Q3gZqt3XgDZ7bJ/iowHwYDVR0jBBgwFoAUUovl
+			+3F+J0Q3gZqt3XgDZ7bJ/iowDgYDVR0PAQH/BAQDAgGGMA0GCSqG
+			SIb3DQEBCwUAA4IBAQC+y90YAU8iOux0Qqfay9hd7ENsuH2ZYMZy
+			kr1FenAs7YNMFTMb49293eNwsr77q6fC5NukirPKRumUSF2MczwL
+			CIuxiDtJ6qMgyUaGaVFaLdzSNeNYgphDsDr1vSDweJVAzCXfv7CU
+			uG0S3ZMNggJdQCN3iC1AEGO08s2l4wyn10+BUUyJSGBFaz842znj
+			gtY3NQY6Y9704fmbGRWuwio9kjmVhnSA5kXx/uvRDixjEtRfAeGw
+			qDNSHBE5B3Q4ESNsmnfdIH8PD/UCGZ/X7bexGQV1gMEU+JcLPCHy
+			vbj2YdMrfSP/RLPfQTBZU1Rk8CMFjJ2ZWoYLXr0P/vsC5ebR
+
+                        </data>
+			<key>PayloadCertificateFileName</key>
+			<string>locket-private-ca.cer</string>
+		</dict>
+		<dict>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadIdentifier</key>
+			<string>private.locketgold.wyihRMKjx7b86GvvcvRhCiNv7wA3.dns</string>
+			<key>PayloadUUID</key>
+			<string>F3E3DE85-A94B-42FA-B3D7-DE3674046EDB</string>
+			<key>PayloadDisplayName</key>
+			<string>Locket•TrunqThanh</string>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerURL</key>
+				<string>https://caidat.xyz/dns-query/wyihRMKjx7b86GvvcvRhCiNv7wA3/f3f970c674905c9207464d35761977a21bb77005abd7a665</string>
+				<key>SupplementalMatchDomains</key>
+				<array>
+					<string>api-mobile.soundcloud.com</string>
+					<string>api-sub-backup.meitu.com</string>
+					<string>api-sub.meitu.com</string>
+					<string>api.locketcamera.com</string>
+					<string>api.revenuecat.com</string>
+					<string>api2.duolingo.com</string>
+					<string>firebaseremoteconfig.googleapis.com</string>
+					<string>firebaseremoteconfigrealtime.googleapis.com</string>
+					<string>gae-spclient.spotify.com</string>
+					<string>gae2-spclient.spotify.com</string>
+					<string>googlevideo.com</string>
+					<string>ios-api-2.duolingo.com</string>
+					<string>ios-api-cf.duolingo.com</string>
+					<string>spclient.spotify.com</string>
+					<string>spclient.wg.spotify.com</string>
+					<string>youtubei-att.googleapis.com</string>
+					<string>youtubei.googleapis.com</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>
